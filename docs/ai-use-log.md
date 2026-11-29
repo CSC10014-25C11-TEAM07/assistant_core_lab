@@ -9,3 +9,12 @@
 
 ## Lab 08 H1 — Đào Hồng Đăng
 Em kiểm thử hàm `search()` của Mini Search Lab 06. Cả 5 ca H1 đều đạt và bộ test Mini Search chạy chung đạt 9 test. Chi tiết các ca và kết quả nằm trong [nhật ký AI của Đăng](ai_use_log_sumin05092020-lab.md).
+
+## Lab 08 H1 — Rouinz
+
+- **Function reviewed:** search() in lab06/practice/mini_search.py. Codex helped implement and check this function for Rouinz's Lab 6 work in PR #78 (commit 353131f). This H1 checks the group's current implementation on main 082b4dd.
+- **Tests:** lab06/practice/test_h1_mini_search_rouinz.py contains eight checks covering an empty query, k=0, an extremely large k, Vietnamese text, a wrong query type, a wrong limit type, a negative limit, and ranking with zero-score exclusion.
+- **Before the fix:** 6 passed and 2 failed. A None query raised AttributeError, and k=-1 returned a result due to negative slicing.
+- **Changes:** reject non-string queries with a clear TypeError and clamp negative result limits to zero.
+- **After the fix:** all 8 personal H1 tests passed. Running them with the original 4 Mini Search tests and Đăng's 5 H1 tests produced 17 passed. Ruff passed on both changed Python files.
+- **Reproduce:** from lab06/practice, run python -m pytest -q test_h1_mini_search_rouinz.py test_mini_search.py test_h1_mini_search_dang.py.
