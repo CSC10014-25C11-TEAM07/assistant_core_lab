@@ -6,3 +6,6 @@
 - **Verification:**
   - From `lab07/practice`, `python -m pytest -q test_hello_streamlit.py` — **5 passed in 2.75s**.
   - From `lab08/starter`, `python -m pytest -q tests/test_credit_rules.py` — **7 passed in 0.12s**.
+
+## Lab 08 H1 — Đào Hồng Đăng
+Em kiểm thử hàm `search()` của Mini Search Lab 06. Cả 5 ca H1 đều đạt và bộ test Mini Search chạy chung đạt 9 test. Chi tiết các ca và kết quả nằm trong [nhật ký AI của Đăng](ai_use_log_sumin05092020-lab.md).
