@@ -35,6 +35,8 @@ def search(index: dict[str, set[str]], query: str, k: int = 2) -> list[tuple[str
     highest score first; ties broken by doc_id. Documents with score 0 are not returned."""
     if not isinstance(query, str):
         raise TypeError("query must be a string")
+    if not isinstance(k, int):
+        raise TypeError("k must be an integer")
     scores: dict[str, int] = {}
     for word in tokenize(query):
         for doc_id in index.get(word, set()):
