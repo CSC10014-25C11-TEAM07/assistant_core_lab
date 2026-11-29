@@ -31,9 +31,10 @@ def test_wrong_query_type_raises_type_error(index):
         search(index, None)
 
 
-def test_non_integer_limit_raises_type_error(index):
+@pytest.mark.parametrize("k", [1.5, -1.5, None, "2"])
+def test_non_integer_limit_raises_type_error(index, k):
     with pytest.raises(TypeError):
-        search(index, "credits", k=1.5)
+        search(index, "credits", k=k)
 
 
 def test_negative_limit_has_no_results(index):
