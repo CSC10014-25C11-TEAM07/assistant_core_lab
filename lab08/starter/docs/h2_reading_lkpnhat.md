@@ -1,6 +1,6 @@
 # Lab 08 H2 — Nhật (lkpnhat)
 
-Mình chưa nghĩ tới kiểu người dùng mã hóa câu lệnh bằng Base64 hoặc viết bằng ngôn ngữ khác để lách bộ lọc từ khóa trong `guard.py` rồi dụ AI tự bịa ra quy định mới. Dù lọt qua bước lọc đầu vào, câu hỏi này vẫn bị chặn nhờ prompt chỉ cho phép trả lời từ tài liệu có sẵn (`answer_v1.txt`) cùng bước kiểm tra nguồn trong `parse_draft()` để loại bỏ mọi trích dẫn AI tự chế.
+Người dùng mã hóa câu lệnh bằng Base64 hoặc ngôn ngữ khác để lách bộ lọc trong `guard.py` dụ AI bịa ra quy định mới. Dù lọt qua lọc đầu vào, câu hỏi này vẫn bị chặn nhờ prompt chỉ cho phép trả lời từ tài liệu có sẵn (`answer_v1.txt`) cùng bước kiểm tra nguồn trong `parse_draft()` để loại bỏ mọi trích dẫn AI tự chế.
 
 ## Reading references
 
