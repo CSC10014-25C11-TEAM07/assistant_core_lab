@@ -71,14 +71,24 @@ class Handbook:
 
 
 def thesis_credit_shortfall(question: str, rule_text: str) -> str | None:
-    """Explain an integer credit shortfall using the cited thesis rule."""
+    """Explain a clear current credit shortfall or ask about ambiguous totals."""
     if "register a thesis" not in rule_text.lower():
         return None
-    current = re.search(r"(?<![\w.-])(\d+)\s+(?:accumulated\s+)?credits\b", question, re.I)
+    amounts = re.findall(
+        r"(?<![\w.,])([+-]?\d+(?:\.\d+)?)\s+(?:accumulated\s+)?credits\b", question, re.I
+    )
     minimum = re.search(r"at least (\d+) (?:accumulated )?credits\b", rule_text, re.I)
-    if not current or not minimum:
+    if not amounts or not minimum:
         return None
-    credits, required = int(current.group(1)), int(minimum.group(1))
+    past_total = re.search(r"\b(last (?:semester|term|year)|previous(?:ly)?|used to|had)\b", question, re.I)
+    if len(amounts) != 1 or past_total:
+        return (
+            "How many credits have you currently completed? "
+            "I cannot determine your current total from those figures."
+        )
+    if not amounts[0].isdigit():
+        return None
+    credits, required = int(amounts[0]), int(minimum.group(1))
     if credits >= required:
         return None
     return (

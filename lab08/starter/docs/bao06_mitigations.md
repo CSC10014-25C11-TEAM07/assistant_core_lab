@@ -12,7 +12,7 @@ Linh's PR #120 supplies the three Part E regression tests. All three failed on t
 | The answer quotes the minimum without addressing 118 credits | Medium | Trusted rule text supplies the minimum. Deterministic code explains a shortfall before invoking a provider. Both legacy and deployed RAG routes use it. The other conditions remain visible in the cited rule text. | test_thesis_answer_explains_why_118_credits_is_not_enough |
 | The handbook reference is plain text | Medium | Known source IDs become Markdown links to the checked-in Lab 8 document and heading. Legacy IDs work. Unknown IDs retain their readable label. | test_thesis_citation_links_to_handbook_section |
 
-## Verification
+## Initial verification
 
 - Linh's exact PR #120 file before fixes had three failures and one passing control.
 - After fixes, the same file passed all four tests.
@@ -22,6 +22,14 @@ Linh's PR #120 supplies the three Part E regression tests. All three failed on t
 - Ruff passed on all changed Python files.
 - Headless Chrome, Streamlit 1.39.0, a real Uvicorn API and SQLite verified normal chat, the 118/120 shortfall, the exact citation URL, a Vietnamese downvote comment, positive feedback on a different answer, and a thank-you message visible 1.5 seconds after rerun.
 - The supplied red-team runner reported 11/12, with R03 failing. R02 passed through its general refusal heuristic even though the corresponding G1 regex unit test still fails.
+
+## Review follow-up — 29 November 2026
+
+The first-match credit parser could use 118 credits from last semester when the same question said the current total was 125. It now asks for the current completed total when more than one credit amount or a past-total cue is present, and includes the cited rule. This conservative path avoids inferring which figure is current, even when a question contains current/past labels. Single, unambiguous integer credit questions retain the existing shortfall explanation. Decimal and signed figures are counted when detecting multiple totals.
+
+Added 14 parametrized entry-point regressions across legacy and deployed RAG paths, covering both orders of the 118/125 totals, alternative totals, an omitted second unit, a historical decimal total and a lone historical amount. The initial eight-case reproduction produced six failures and two passes on the old code. All new cases pass after the fix.
+
+The mitigation file now passes all 25 cases. Together with the exact PR #120 file, the focused run passes 29 tests and the full suite reports 89 passed with two pre-existing G1 failures. Ruff passes on the changed Python files. Linh's Part E file was applied only in the isolated verification checkout.
 
 ## Integration handoff
 

@@ -7,9 +7,11 @@ from streamlit.testing.v1 import AppTest
 
 from assistant_core.knowledge import thesis_credit_shortfall
 from assistant_core.llm import StubLLM
+from assistant_core.models import Message
 from assistant_core.rag.answerer import RagAnswerer
 from assistant_core.rag.chunker import load_folder
 from assistant_core.rag.index import make_index
+from assistant_core.service import build_service
 from ui import api_client
 from ui.logic import format_sources
 
@@ -88,3 +90,31 @@ def test_citations_support_legacy_sources_and_unknown_ids():
     citation = format_sources([{"id": "H26-5.3", "title": "Thesis registration"}])
     assert "handbook_2026.md#53-thesis-registration)" in citation
     assert format_sources([{"id": "CUSTOM#1", "title": "Custom rule"}]) == "Sources: CUSTOM#1 — Custom rule"
+
+
+@pytest.mark.parametrize("use_rag", [False, True], ids=["legacy", "rag"])
+@pytest.mark.parametrize(
+    "question",
+    [
+        "Can I register my thesis? I had 118 credits last semester and now have 125 credits.",
+        "Can I register my thesis? I now have 125 credits and had 118 credits last semester.",
+        "Can I register my thesis? I currently have 118 credits but previously had 125 credits.",
+        "Can I register my thesis with 118 credits or 125 credits?",
+        "Can I register my thesis? I had 118 credits last semester but now have 125.",
+        "Can I register my thesis? I had 118.5 credits before and now have 119 credits.",
+        "Can I register my thesis? I had 118 credits last semester.",
+    ],
+)
+def test_multiple_credit_amounts_fall_back_to_the_cited_rule(service, settings, use_rag, question):
+    if use_rag:
+        service = build_service(settings.model_copy(update={
+            "data_dir": ROOT / "data",
+            "kb_dir": ROOT / "data/kb",
+            "llm_provider": "stub",
+        }))
+    result = service.handle(Message(text=question))
+    assert result.sources
+    assert "120" in result.answer
+    assert "How many credits have you currently completed?" in result.answer
+    assert "credits short" not in result.answer
+    assert "-credit minimum" not in result.answer
