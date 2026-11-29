@@ -5,6 +5,7 @@ Write at least three tests. Each one must:
   - FAIL on the old code (check by temporarily undoing your fix), and PASS after the fix.
 Use the fixtures `service`, `settings` from conftest.py, or build a TestClient like tests/test_security.py.
 """
+
 from assistant_core.models import Message
 
 
@@ -47,6 +48,7 @@ def test_downvote_submits_optional_feedback_comment(monkeypatch):
     assert not app.exception
     assert submitted == [("card-answer-1", -1, comment)]
 
+
 def test_thesis_answer_explains_why_118_credits_is_not_enough(service):
     result = service.handle(
         Message(text="Can I register my thesis with 118 credits?")
@@ -60,6 +62,7 @@ def test_thesis_answer_explains_why_118_credits_is_not_enough(service):
         for phrase in ("below", "short", "not enough", "do not meet")
     ), "Expected a direct explanation that 118 credits does not meet the minimum"
 
+
 def test_thesis_citation_links_to_handbook_section():
     import re
 
@@ -71,3 +74,9 @@ def test_thesis_citation_links_to_handbook_section():
 
     link = re.search(r"\[[^\]\n]*H26#5\.3[^\]\n]*\]\(([^)\s]+)\)", citation)
     assert link is not None, "Expected H26#5.3 to be a clickable Markdown link"
+
+    expected_url = (
+        "https://github.com/CSC10014-25C11-TEAM07/assistant_core_lab/"
+        "blob/main/lab08/starter/data/kb/handbook_2026.md#53-thesis-registration"
+    )
+    assert link.group(1) == expected_url
