@@ -35,6 +35,16 @@ def format_sources(sources: list[dict]) -> str:
 
 def status_note(result: ChatResult) -> str | None:
     """A short note shown under the answer, explaining special situations."""
+    if not isinstance(result, ChatResult):
+        raise TypeError("result must be a ChatResult")
+    if (
+        not isinstance(result.ok, bool)
+        or not isinstance(result.escalate, bool)
+        or not isinstance(result.degraded, bool)
+    ):
+        raise TypeError("ok, escalate and degraded must be booleans")
+    if not result.ok:
+        return None
     if result.escalate:
         return "I could not find this in the official documents. A staff member can help: Training Office, room I.101."
     if result.degraded:
