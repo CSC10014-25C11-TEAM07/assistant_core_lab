@@ -9,7 +9,8 @@ The bug reports in bug_reports/ describe what users saw. For each bug:
 
 
 def average(scores: list[float]) -> float:
-    """Average of the scores, rounded to 2 decimals. An empty list gives 0.0."""
+    if not scores:
+        return 0.0
     return round(sum(scores) / len(scores), 2)
 
 
@@ -32,8 +33,3 @@ def letter(score: float) -> str:
             return grade
     return "F"
 
-
-def average(scores: list[float]) -> float:
-    if not scores:
-        return 0.0
-    return round(sum(scores) / len(scores), 2)
