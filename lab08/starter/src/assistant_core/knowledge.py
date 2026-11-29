@@ -68,3 +68,30 @@ class Handbook:
             if score > best_score:
                 best, best_score = rule, score
         return best if best_score >= min_score else None
+
+
+def thesis_credit_shortfall(question: str, rule_text: str) -> str | None:
+    """Explain a clear current credit shortfall or ask about ambiguous totals."""
+    if "register a thesis" not in rule_text.lower():
+        return None
+    amounts = re.findall(
+        r"(?<![\w.,])([+-]?\d+(?:\.\d+)?)\s+(?:accumulated\s+)?credits\b", question, re.I
+    )
+    minimum = re.search(r"at least (\d+) (?:accumulated )?credits\b", rule_text, re.I)
+    if not amounts or not minimum:
+        return None
+    past_total = re.search(r"\b(last (?:semester|term|year)|previous(?:ly)?|used to|had)\b", question, re.I)
+    if len(amounts) != 1 or past_total:
+        return (
+            "How many credits have you currently completed? "
+            "I cannot determine your current total from those figures."
+        )
+    if not amounts[0].isdigit():
+        return None
+    credits, required = int(amounts[0]), int(minimum.group(1))
+    if credits >= required:
+        return None
+    return (
+        f"Your {credits} credits are below the {required}-credit minimum, "
+        f"so you are {required - credits} credits short of the thesis registration requirement."
+    )
