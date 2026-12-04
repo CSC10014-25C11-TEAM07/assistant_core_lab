@@ -1,0 +1,76 @@
+{
+  "captured_at": "2026-12-04T16:27:30.183312+07:00",
+  "repository": "CSC10014-25C11-TEAM07/assistant_core_lab",
+  "root_workflow_files": [],
+  "observations": {
+    "main": {
+      "command": "gh api repos/CSC10014-25C11-TEAM07/assistant_core_lab/commits/main --jq {sha: .sha, message: .commit.message}",
+      "exit_code": 0,
+      "output": {
+        "message": "Merge pull request #142 from CSC10014-25C11-TEAM07/chore/lab09-setup\n\nchore(lab09): add official starter materials",
+        "sha": "b40d5d68995ca8cab6202b69a58487eef72551b2"
+      },
+      "stderr": ""
+    },
+    "lab09_pull_requests": {
+      "command": "gh pr list --repo CSC10014-25C11-TEAM07/assistant_core_lab --state all --search Lab09 --json number,title,state,headRefName,url",
+      "exit_code": 0,
+      "output": [
+        {
+          "headRefName": "chore/lab09-setup",
+          "number": 142,
+          "state": "MERGED",
+          "title": "chore(lab09): add official starter materials",
+          "url": "https://github.com/CSC10014-25C11-TEAM07/assistant_core_lab/pull/142"
+        }
+      ],
+      "stderr": ""
+    },
+    "workflows": {
+      "command": "gh api repos/CSC10014-25C11-TEAM07/assistant_core_lab/actions/workflows",
+      "exit_code": 0,
+      "output": {
+        "total_count": 0,
+        "workflows": []
+      },
+      "stderr": ""
+    },
+    "recent_runs": {
+      "command": "gh run list --repo CSC10014-25C11-TEAM07/assistant_core_lab --limit 5 --json databaseId,name,headSha,status,conclusion,url",
+      "exit_code": 0,
+      "output": [],
+      "stderr": ""
+    },
+    "rulesets": {
+      "command": "gh api repos/CSC10014-25C11-TEAM07/assistant_core_lab/rulesets",
+      "exit_code": 0,
+      "output": [],
+      "stderr": ""
+    },
+    "required_status_checks": {
+      "command": "gh api repos/CSC10014-25C11-TEAM07/assistant_core_lab/branches/main/protection/required_status_checks",
+      "exit_code": 1,
+      "output": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-status-checks-protection",
+        "status": "404"
+      },
+      "stderr": "gh: Not Found (HTTP 404)"
+    },
+    "repository_permissions": {
+      "command": "gh api repos/CSC10014-25C11-TEAM07/assistant_core_lab --jq {default_branch,permissions}",
+      "exit_code": 0,
+      "output": {
+        "default_branch": "main",
+        "permissions": {
+          "admin": false,
+          "maintain": false,
+          "pull": true,
+          "push": true,
+          "triage": true
+        }
+      },
+      "stderr": ""
+    }
+  }
+}

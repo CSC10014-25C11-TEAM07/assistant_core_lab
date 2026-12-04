@@ -1,0 +1,6 @@
+$ /bin/zsh -f -c docker --version; docker compose version; docker info
+zsh:1: command not found: docker
+zsh:1: command not found: docker
+zsh:1: command not found: docker
+
+Exit code: 127
