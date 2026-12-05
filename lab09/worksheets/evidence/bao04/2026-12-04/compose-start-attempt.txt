@@ -1,0 +1,4 @@
+$ /bin/zsh -f -c docker compose -p bao04-lab09 up --build -d
+zsh:1: command not found: docker
+
+Exit code: 127

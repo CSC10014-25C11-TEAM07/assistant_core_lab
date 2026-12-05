@@ -1,0 +1,13 @@
+Checked: 2026-12-05 16:04:25 +07
+Platform: arm64; macOS 27.2.1
+Docker Desktop: 4.101.0
+$ docker --version
+Docker version 29.10.1, build c48360f
+$ docker desktop status
+Name                Value
+Status              running
+$ docker compose version
+Docker Compose version v5.8.1
+$ docker --context desktop-linux info --format {{.ServerVersion}}
+29.10.1
+Desktop socket exists
