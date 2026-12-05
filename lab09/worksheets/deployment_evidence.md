@@ -1,6 +1,6 @@
 # Lab 9 — deployment evidence (Bao04)
 
-**Status: BLOCKED — preflight recorded; container deployment is not yet verified.**
+**Status (2026-12-05): Docker is ready; deployment acceptance is still blocked by unmerged C1–C4.**
 
 - Tester: Bao04 / `giabao1001`.
 - Checked: 2026-12-04, Asia/Ho_Chi_Minh.
@@ -12,19 +12,26 @@
 
 Tracking: [issue #143](https://github.com/CSC10014-25C11-TEAM07/assistant_core_lab/issues/143) (open until runtime acceptance is completed).
 
+## 2026-12-05 follow-up — Docker is ready
+
+- Docker Desktop **4.101.0** is installed on Bao04’s Apple Silicon Mac. Local Engine **29.10.1** and Compose **v5.8.1** responded; the official `hello-world` container completed with exit 0. [Engine and CLI output](evidence/bao04/2026-12-05/docker-desktop-preflight.txt) · [Smoke and service-list output](evidence/bao04/2026-12-05/docker-smoke-and-config.txt).
+- A new GitHub clone of current `main` is still at starter commit `b40d5d6`. `docker compose config --services` lists only `api`. The checker still reports **13 OK, 6 to fix**; native tests are **62 passed** (one dependency warning), and Ruff passes. [Fresh clone checks](evidence/bao04/2026-12-05/main-preflight.txt).
+- GitHub still reports **0 registered workflows**; the branch API reports `protected: false` and no required check contexts. Enabling protection and tagging remain the lead’s responsibility. [GitHub recheck](evidence/bao04/2026-12-05/github-recheck.json).
+- No Lab 9 services were started on this snapshot. The Docker smoke test is **not** evidence of API health, a UI chat/feedback submission, or persistence. Re-clone and run acceptance after C1–C4 are integrated.
+
 ## Required deployment evidence
 
 | Item | Result | Evidence / remaining work |
 |---|---|---|
 | Fresh clone on the teammate's laptop | PASS | New clone from GitHub at the commit above; [environment](evidence/bao04/2026-12-04/environment.json). A new clone must be tested again after C1–C4 are integrated. |
-| `docker compose up --build` works | BLOCKED | Attempt exited 127: `command not found: docker`. No container build was executed. [Start attempt](evidence/bao04/2026-12-04/compose-start-attempt.txt). |
-| `docker compose ps` shows API healthy; `/health` returns 200 | NOT RUN | Docker CLI is unavailable; daemon state was not probed. No container health result is claimed. [Docker preflight](evidence/bao04/2026-12-04/docker-preflight.txt). |
+| `docker compose up --build` works | BLOCKED | Docker now runs, but C1–C3 are incomplete and the current config lists only `api`. No Lab 9 container build was attempted on 2026-12-05. [2026-12-04 start attempt](evidence/bao04/2026-12-04/compose-start-attempt.txt). |
+| `docker compose ps` shows API healthy; `/health` returns 200 | NOT RUN | The current starter lacks the C1 dependency installation and the C2 server command. No Lab 9 container health result is claimed. |
 | UI answers a question inside containers | NOT RUN | C3's UI service is absent from the tested Compose file. No UI screenshot is available. |
 | UI submits feedback successfully | NOT RUN | Must observe an actual browser submission and identify its new feedback record. |
 | Same feedback remains after `down` then `up` | NOT RUN | Must compare the same feedback ID, request ID, rating and timestamp before/after container recreation, without deleting the named volume. |
 | `check_lab9.py` reports `0 to fix` | FAIL | Actual result: **13 OK, 6 to fix**, exit 1. [Full output](evidence/bao04/2026-12-04/check_lab9.txt). |
 | CI green on the latest PR | NOT VERIFIED | At this snapshot GitHub lists zero workflows and zero runs. Only a nested starter workflow is tracked. [GitHub observations](evidence/bao04/2026-12-04/github-preflight.json). |
-| `test` and `docker` required on `main` | NOT VERIFIED | Required-check endpoint returned HTTP 404; the account has no admin permission. This does not establish whether protection is absent or inaccessible. Đăng must verify the settings. |
+| `test` and `docker` required on `main` | NOT ENABLED | On 2026-12-05 the branch API returned `protected: false` with no required contexts. Đăng must configure and verify the settings. |
 | Image tags used for this release | NOT BUILT | Compose declares API tag `study-assistant-api:0.9`; no built image ID, UI image tag, or release digest has been verified. |
 | Where secrets live | CONFIGURATION REVIEW ONLY | `.env` is ignored by Git and `.dockerignore`; Compose specifies `env_file: .env`. No `.env` or credential was committed or included in evidence. Actual image contents still need inspection after a build. |
 | Public / staging URL | NOT DEPLOYED | Optional bonus; outside Bao04's assigned laptop verification. |
@@ -45,11 +52,11 @@ These are host-side checks. No API-in-container, browser-in-container, persisten
 
 | Owner | Verified issue at the tested commit | Required before acceptance rerun |
 |---|---|---|
-| Bao04 | No Docker executable found on PATH; daemon state is unverified. | Install/start Docker or expose an existing installation, then verify CLI, Compose and daemon access. |
+| Bao04 | Docker setup and `hello-world` smoke test are complete. | Run the API, UI and feedback-persistence checks from a fresh clone after C1–C4 merge. |
 | Bảo 06 (C1–C2) | `lab09/starter/Dockerfile` still lacks dependency COPY/install and the server CMD. | Merge the completed API image; preserve `.env` exclusion and the non-root volume setup. |
 | Linh (C3) | `lab09/starter/compose.yaml` has no UI service. | Merge UI service, `http://api:8000`, readiness dependency and named-volume integration. |
 | Hân (C4), Đăng (integration) | `pytest -q` is absent; the only workflow is `lab09/starter/.github/workflows/ci.yml`, not repo-root `.github/workflows/`. GitHub reports zero registered workflows. | Install an active root workflow, scope its commands/build contexts to `lab09/starter`, add pytest, retain `docker: needs: test`, and obtain green runs. The local checker alone does not validate GitHub workflow discovery. |
-| Đăng | Required status checks could not be confirmed; no actual deployment evidence yet. | Verify required `test`/`docker` checks and wait for the completed independent test before tagging `v0.9-deploy`. |
+| Đăng | Main is unprotected in the current branch response; no actual deployment evidence yet. | Verify required `test`/`docker` checks and wait for the completed independent test before tagging `v0.9-deploy`. |
 
 ## Acceptance rerun after integration
 
