@@ -54,5 +54,26 @@ jobs:
       - name: Build API image
         run: docker build -t study-assistant-api:latest lab09/starter
 
+      - name: Smoke test API container
+        run: |
+          docker run -d --name api -p 8000:8000 study-assistant-api:latest
+
+          for i in $(seq 1 20); do
+            status=$(curl -sS -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/health || true)
+
+            if [ "$status" = "200" ]; then
+              echo "API health check passed: HTTP 200"
+              docker rm -f api
+              exit 0
+            fi
+
+            sleep 1
+          done
+
+          docker logs api
+          docker rm -f api || true
+          echo "API health check failed"
+          exit 1
+
       - name: Build UI image
         run: docker build -f lab09/starter/Dockerfile.ui -t study-assistant-ui:latest lab09/starter
