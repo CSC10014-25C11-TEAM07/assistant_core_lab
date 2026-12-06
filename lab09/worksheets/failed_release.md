@@ -1,18 +1,17 @@
-# Lab 9 homework — simulate a failed release
+# H1: Failed Release Simulation
 
-1. Create a branch `test/failed-release`.
-2. Break something on purpose (choose one):
-   - change an expected value in a test so it fails, or
-   - put a wrong type in `.env.example` and a test that loads it, or
-   - add a ruff error (an unused import).
-3. Open a pull request. Watch GitHub Actions.
+- **Failed job:** `test` (at the `Unit and integration tests` step — `pytest -q`)
+- **Key error line:**
+  `AssertionError: Intentional failure for H1 CI simulation` (`assert 1 == 2`)
+- **Did the `docker` job run?**
+  No (status: `Skipped`), because in `.github/workflows/ci.yml`, the `docker` job specifies `needs: test`, so it only runs if the `test` job succeeds.
+- **How it was fixed:**
+  Removed the `test_intentional_failure` function from the `tests/` directory, committed, and pushed the change to the `h1-failed-release` branch to re-trigger CI.
 
-| Question | Your answer |
-|---|---|
-| Which job failed? At which step? | |
-| Paste the key error line from the log | |
-| Did the `docker` job run? Why / why not? | |
-| Could this change be merged with branch protection on? | |
-| How did you fix it (commit link)? | |
+## Evidence (Screenshots)
 
-Screenshot of the red run and of the green run after the fix.
+### 1. Red Run (CI Red)
+![CI Red](path-to-red-screenshot.png)
+
+### 2. Green Run (CI Green)
+![CI Green](path-to-green-screenshot.png)
