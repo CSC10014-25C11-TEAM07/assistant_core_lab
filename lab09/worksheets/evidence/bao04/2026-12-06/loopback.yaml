@@ -1,0 +1,7 @@
+services:
+  api:
+    ports: !override
+      - "127.0.0.1:8000:8000"
+  ui:
+    ports: !override
+      - "127.0.0.1:8501:8501"

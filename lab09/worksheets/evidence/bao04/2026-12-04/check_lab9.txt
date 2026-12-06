@@ -1,0 +1,27 @@
+$ /Users/trangiabao/PycharmProjects/assistant_core_lab_lab09_bao04/.venv/bin/python scripts/check_lab9.py
+[ OK ] Dockerfile exists
+[ OK ] starts FROM a slim Python image
+[FAIL] copies requirements.txt BEFORE the code (layer cache)
+        -> move COPY requirements.txt + RUN pip install above COPY src/
+[FAIL] installs dependencies without cache
+[ OK ] does not run as root
+[FAIL] server listens on 0.0.0.0:8000
+        -> CMD [..., "--host", "0.0.0.0", "--port", "8000"]
+[ OK ] no secret in the Dockerfile
+[ OK ] .dockerignore excludes .env
+[ OK ] .dockerignore excludes .venv
+[ OK ] .dockerignore excludes *.db
+[ OK ] compose has an 'api' service
+[FAIL] compose has a 'ui' service
+[FAIL] ui talks to http://api:8000
+        -> ASSISTANT_API_URL: http://api:8000 (service name, not localhost!)
+[ OK ] api reads secrets from .env
+[ OK ] database on a named volume
+[ OK ] CI runs on pull requests
+[ OK ] CI runs ruff
+[FAIL] CI runs pytest
+[ OK ] CI builds the Docker image
+
+13 OK, 6 to fix
+
+Exit code: 1
