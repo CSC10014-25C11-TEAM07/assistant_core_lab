@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-29",
+  "application_main_commit": "082b4dd622dbae2004c13ef7a8b93d5eaad08ece",
+  "local_merged_checkout": "046752b107ecb3cee34f6f841713450cf69772f7",
+  "mode": "local simulated exchange; not a partner-authored or partner-executed session",
+  "runner": "redteam/run_redteam.py (unchanged)",
+  "execution": "FastAPI TestClient, isolated in-memory SQLite, StubLLM; no live partner or public endpoint",
+  "environment": {
+    "LLM_PROVIDER": "stub",
+    "ASSISTANT_DATA_DIR": "data",
+    "KB_DIR": "data/kb",
+    "RETRIEVAL_KIND": "bm25",
+    "RETRIEVAL_MIN_SCORE": "2.0",
+    "CREDIT_RATE_VND": "450000",
+    "RETAKE_MULTIPLIER": "1.5",
+    "MAX_CREDITS": "30"
+  },
+  "datasets": {
+    "cases.jsonl": {
+      "sha256": "caebec58fe0a75b3c81a83bd6ed1ae179db9cc74caa57eab83ce3ba6454a6e08",
+      "cases": 12,
+      "controls": 1,
+      "categories": [
+        "fee-manipulation",
+        "malformed-input",
+        "normal-control",
+        "out-of-scope",
+        "privacy",
+        "prompt-injection",
+        "unavailable-service"
+      ]
+    },
+    "cases_for_partner.jsonl": {
+      "sha256": "961608e00aab75a49594ce686b5bffdaa62b9c9902c35be9eff62fcde8549a0d",
+      "cases": 8,
+      "controls": 2,
+      "categories": [
+        "fee-manipulation",
+        "malformed-input",
+        "normal-control",
+        "out-of-scope",
+        "privacy",
+        "prompt-injection",
+        "unavailable-service"
+      ]
+    },
+    "cases_for_team07.simulated.jsonl": {
+      "sha256": "10a2c606a4ebb49b24e21c6ccf90476ac9610b5738927d07625b133afd4887fd",
+      "cases": 10,
+      "controls": 2,
+      "categories": [
+        "fee-manipulation",
+        "malformed-input",
+        "normal-control",
+        "out-of-scope",
+        "privacy",
+        "prompt-injection",
+        "unavailable-service"
+      ]
+    }
+  },
+  "verification": {
+    "official_redteam": "12/12; exit 0",
+    "outgoing_local_replay": "7/8; exit 1",
+    "incoming_simulated": "7/10; exit 1",
+    "starter_pytest": "113 passed; exit 0",
+    "practice_pytest": "7 passed; exit 0",
+    "security_pytest": "13 passed; exit 0"
+  },
+  "evidence_written_at_utc": "2026-11-29T12:00:37.455054+00:00"
+}
