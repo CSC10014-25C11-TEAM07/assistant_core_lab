@@ -41,7 +41,3 @@ def test_tuition_rejects_invalid_credits(credits: int) -> None:
 def test_tuition_rejects_negative_retake() -> None:
     with pytest.raises(InvalidRequest):
         tuition(18, -1, 450_000, 1.5, 30)
-
-
-def test_intentional_failure():
-    assert 1 == 2, "Intentional failure for H1 CI simulation"
