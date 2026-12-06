@@ -27,3 +27,12 @@
 - **Verification:** Original outgoing JSONL is unchanged; the local simulation contains 10 unique cases, six attack categories and two controls. Official red-team cases pass 12/12; outgoing replay passes 7/8; simulated incoming replay passes 7/10. Starter tests pass 113, security subset 13 and practice 7.
 - **Review of AI output:** The three failures are preserved rather than rewritten as passes. RTF-01 is an irrelevant public answer, not evidence of private-data disclosure. RTF-02 and RTF-03 produce incorrect fee behavior; mitigation and test names are proposals for Bao06/Hân rather than completed fixes.
 - **Deliverables:** `lab08/starter/redteam/report.md`, its evidence/findings, `lab08/worksheets/redteam_exchange.md` and `lab08/starter/docs/h2_reading_giabao1001.md`. H1 is delegated to Linh by the supplied assignment; this work does not claim to complete another H1 implementation.
+
+## Lab 09 - Bao04 deployment preflight
+
+- **Tool:** OpenAI Codex.
+- **Purpose:** Read the Lab 9 tutorial and the supplied six-member assignment; independently inspect a fresh GitHub clone without authoring Docker/Compose/CI implementation.
+- **Actions:** Created an isolated Python environment, ran the checker, native tests and Ruff, attempted the Compose start, and inspected workflow discovery and required-check access.
+- **Measured results:** 62 native tests passed with one dependency warning; Ruff passed; the checker reported 13 OK and 6 to fix. Docker commands exited 127 because Docker is unavailable. GitHub listed zero workflows/runs at the tested starter commit.
+- **Review of AI output:** The deployment worksheet distinguishes measured preflight from unexecuted container, browser and feedback-persistence acceptance. No runtime screenshots, successful deployment, green CI or required branch checks were invented.
+- **Deliverables:** `lab09/worksheets/deployment_evidence.md` and the linked preflight artifacts; actual post-integration deployment remains pending.

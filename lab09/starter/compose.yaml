@@ -16,7 +16,6 @@ services:
       interval: 10s
       timeout: 3s
       retries: 5
-
   ui:
     build:
       context: .
@@ -29,6 +28,10 @@ services:
     depends_on:
       api:
         condition: service_healthy
+  # Optional: a local LLM. Then set LLM_PROVIDER=ollama and LLM_BASE_URL=http://ollama:11434 in .env
+  # ollama:
+  #   image: ollama/ollama
+  #   volumes: [ "ollama-models:/root/.ollama" ]
 
 volumes:
   assistant-data:
