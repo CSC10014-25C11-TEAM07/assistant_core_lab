@@ -1,13 +1,13 @@
 # Lab 9 — deployment evidence (Bao04)
 
-**Status (2026-12-05): Docker is ready; deployment acceptance is still blocked by unmerged C1–C4.**
+**Status (2026-12-06): C1–C3 runtime and feedback persistence passed on main `1e26c41`. Final C1–C4 acceptance is pending C4.**
 
 - Tester: Bao04 / `giabao1001`.
-- Checked: 2026-12-04, Asia/Ho_Chi_Minh.
+- Runtime checked: 2026-12-06, Asia/Ho_Chi_Minh.
 - Repository: `CSC10014-25C11-TEAM07/assistant_core_lab`.
-- Tested `main` commit: `b40d5d68995ca8cab6202b69a58487eef72551b2` (starter PR #142).
+- Runtime test commit: `1e26c4150621c58930cb1052f5b28bfbd0e71b51` (C1–C2 #147 and C3 #152 merged). Historical starter preflight: `b40d5d6` (#142).
 - Source: Lab 9 tutorial, pp. 11–12 and 16–18; supplied six-member assignment.
-- A new `git clone` was created on Bao04's macOS arm64 machine. This was not a linked worktree or a copy of an existing checkout. The exact directory and host/tool observations are in [environment.json](evidence/bao04/2026-12-04/environment.json).
+- The runtime test used a fresh GitHub clone on Bao04’s macOS arm64 machine, a unique Compose project, and a temporary loopback-only port override. The [runtime evidence](evidence/bao04/2026-12-06/README.md) records the scope and commands.
 - The tester has not changed either Dockerfile, Compose, or CI implementation. This preserves the independent-test role.
 
 Tracking: [issue #143](https://github.com/CSC10014-25C11-TEAM07/assistant_core_lab/issues/143) (open until runtime acceptance is completed).
@@ -19,24 +19,25 @@ Tracking: [issue #143](https://github.com/CSC10014-25C11-TEAM07/assistant_core_l
 - GitHub still reports **0 registered workflows**; the branch API reports `protected: false` and no required check contexts. Enabling protection and tagging remain the lead’s responsibility. [GitHub recheck](evidence/bao04/2026-12-05/github-recheck.json).
 - No Lab 9 services were started on this snapshot. The Docker smoke test is **not** evidence of API health, a UI chat/feedback submission, or persistence. Re-clone and run acceptance after C1–C4 are integrated.
 
-## Required deployment evidence
+## Runtime evidence on C1–C3 (2026-12-06)
 
-| Item | Result | Evidence / remaining work |
+| Item | Result on the tested commit | Evidence |
 |---|---|---|
-| Fresh clone on the teammate's laptop | PASS | New clone from GitHub at the commit above; [environment](evidence/bao04/2026-12-04/environment.json). A new clone must be tested again after C1–C4 are integrated. |
-| `docker compose up --build` works | BLOCKED | Docker now runs, but C1–C3 are incomplete and the current config lists only `api`. No Lab 9 container build was attempted on 2026-12-05. [2026-12-04 start attempt](evidence/bao04/2026-12-04/compose-start-attempt.txt). |
-| `docker compose ps` shows API healthy; `/health` returns 200 | NOT RUN | The current starter lacks the C1 dependency installation and the C2 server command. No Lab 9 container health result is claimed. |
-| UI answers a question inside containers | NOT RUN | C3's UI service is absent from the tested Compose file. No UI screenshot is available. |
-| UI submits feedback successfully | NOT RUN | Must observe an actual browser submission and identify its new feedback record. |
-| Same feedback remains after `down` then `up` | NOT RUN | Must compare the same feedback ID, request ID, rating and timestamp before/after container recreation, without deleting the named volume. |
-| `check_lab9.py` reports `0 to fix` | FAIL | Actual result: **13 OK, 6 to fix**, exit 1. [Full output](evidence/bao04/2026-12-04/check_lab9.txt). |
-| CI green on the latest PR | NOT VERIFIED | At this snapshot GitHub lists zero workflows and zero runs. Only a nested starter workflow is tracked. [GitHub observations](evidence/bao04/2026-12-04/github-preflight.json). |
-| `test` and `docker` required on `main` | NOT ENABLED | On 2026-12-05 the branch API returned `protected: false` with no required contexts. Đăng must configure and verify the settings. |
-| Image tags used for this release | NOT BUILT | Compose declares API tag `study-assistant-api:0.9`; no built image ID, UI image tag, or release digest has been verified. |
-| Where secrets live | CONFIGURATION REVIEW ONLY | `.env` is ignored by Git and `.dockerignore`; Compose specifies `env_file: .env`. No `.env` or credential was committed or included in evidence. Actual image contents still need inspection after a build. |
-| Public / staging URL | NOT DEPLOYED | Optional bonus; outside Bao04's assigned laptop verification. |
+| Fresh clone and independent laptop setup | PASS | [Run summary and scope](evidence/bao04/2026-12-06/README.md). |
+| Compose build/start for API and UI | PASS | Both images built and both services started; [build log](evidence/bao04/2026-12-06/compose-build.txt), [Compose status](evidence/bao04/2026-12-06/compose-before.txt). |
+| API health and UI availability | PASS | API healthy and `/health` HTTP 200 both [before](evidence/bao04/2026-12-06/health-before.json) and [after](evidence/bao04/2026-12-06/health-after.json) recreation; Streamlit health also passed. |
+| UI answers a question inside containers | PASS | Real Chrome returned **9,450,000 VND** for the tuition example; [screenshot](evidence/bao04/2026-12-06/chat-answer.png). |
+| UI submits feedback | PASS | Browser 👍 created one new authenticated feedback row (ID 1, rating +1); [screenshot](evidence/bao04/2026-12-06/chat-feedback.png), [baseline](evidence/bao04/2026-12-06/feedback-baseline.json), [saved row](evidence/bao04/2026-12-06/feedback-before-restart.json). |
+| Same feedback after `down` then `up` | PASS | Both container IDs changed, the named volume did not, and the full feedback row was unchanged; [restart log](evidence/bao04/2026-12-06/container-recreate.txt), [after row](evidence/bao04/2026-12-06/feedback-after-restart.json), [comparison](evidence/bao04/2026-12-06/persistence-result.json). |
+| Native checks | PASS | [62 pytest tests](evidence/bao04/2026-12-06/pytest-native.txt) and [Ruff](evidence/bao04/2026-12-06/ruff-native.txt) passed. |
+| `check_lab9.py` reports `0 to fix` | FAIL | **18 OK, 1 to fix** (C4 pytest workflow check); [output](evidence/bao04/2026-12-06/checker.txt). |
+| Exact-commit CI and required checks | PENDING | [C4 #149](https://github.com/CSC10014-25C11-TEAM07/assistant_core_lab/pull/149) is open; [main branch response](evidence/bao04/2026-12-06/main-after-runtime.json) lists no required checks. A host-side pass is not CI evidence. |
+| Images and secret checks | PASS for inspected paths | Local image IDs/tags verified; API ran as `appuser`; neither service contained `/app/.env`. Only disposable local settings were used; no credentials were published. [Container checks](evidence/bao04/2026-12-06/container-checks.txt). |
+| Public/staging URL | NOT DEPLOYED | Optional bonus; outside the assigned laptop verification. |
 
-## Measured preflight (not a substitute for Docker acceptance)
+The runtime result is scoped to **C1–C3**. Do not tag or mark C1–C4 acceptance complete based on it.
+
+## Historical starter preflight (2026-12-04)
 
 A new ignored Python 3.12 virtual environment was created in the fresh clone. It uses `lab09/starter/requirements.txt`; PyYAML 6.0.4 was additionally installed for the checker, which imports `yaml` but does not declare it in that requirements file.
 
@@ -46,21 +47,17 @@ A new ignored Python 3.12 virtual environment was created in the fresh clone. It
 | `python -m pytest -q` | **62 passed**, one dependency deprecation warning; exit 0; [log](evidence/bao04/2026-12-04/pytest-native.txt) |
 | `ruff check .` | All checks passed; exit 0; [log](evidence/bao04/2026-12-04/ruff-native.txt) |
 
-These are host-side checks. No API-in-container, browser-in-container, persistence, or green-CI result is inferred from them.
+These were host-side checks on the historical starter snapshot; the 2026-12-06 container run is separately measured above.
 
-## Blocking dependencies and handoff
+## Remaining integration handoff
 
-| Owner | Verified issue at the tested commit | Required before acceptance rerun |
-|---|---|---|
-| Bao04 | Docker setup and `hello-world` smoke test are complete. | Run the API, UI and feedback-persistence checks from a fresh clone after C1–C4 merge. |
-| Bảo 06 (C1–C2) | `lab09/starter/Dockerfile` still lacks dependency COPY/install and the server CMD. | Merge the completed API image; preserve `.env` exclusion and the non-root volume setup. |
-| Linh (C3) | `lab09/starter/compose.yaml` has no UI service. | Merge UI service, `http://api:8000`, readiness dependency and named-volume integration. |
-| Hân (C4), Đăng (integration) | `pytest -q` is absent; the only workflow is `lab09/starter/.github/workflows/ci.yml`, not repo-root `.github/workflows/`. GitHub reports zero registered workflows. | Install an active root workflow, scope its commands/build contexts to `lab09/starter`, add pytest, retain `docker: needs: test`, and obtain green runs. The local checker alone does not validate GitHub workflow discovery. |
-| Đăng | Main is unprotected in the current branch response; no actual deployment evidence yet. | Verify required `test`/`docker` checks and wait for the completed independent test before tagging `v0.9-deploy`. |
+- **Hân / Đăng:** merge C4, confirm that the repo-root workflow runs on the integrated commit, and align the starter checker/template if it still reports C4. The checker reads the nested template, while GitHub discovers root workflows.
+- **Bao04:** after C4 merges, re-run the checker and Docker runtime acceptance from a fresh clone of the integrated commit; keep the pre-merge evidence above.
+- **Đăng:** confirm required `test`/`docker` checks and review the final worksheet before tagging `v0.9-deploy`.
 
 ## Acceptance rerun after integration
 
-Run this on a **new clone of the integrated `main`**, not merely the starter snapshot above. Keep that run's SHA and artifacts in a new evidence directory; retain the preflight history.
+Run this on a **new clone of the integrated `main`**, not merely the C1–C3 runtime snapshot above. Keep that run's SHA and artifacts in a new evidence directory; retain the preflight history.
 
 1. Verify Docker Engine/Desktop and Compose are running. Clone the repository again, record `git rev-parse HEAD`, and enter `lab09/starter`. Create and activate an isolated Python 3.12 environment, install the declared requirements and the checker's additional dependency, then require exit 0 and `0 to fix`:
 
@@ -105,4 +102,4 @@ Run this on a **new clone of the integrated `main`**, not merely the starter sna
 
    Require successful health and feedback requests. Confirm new container IDs, the same named volume, and an identical target feedback row in the before/after JSON. **Do not use `down -v`.** Reopen the UI and verify it can still answer. Only synthetic test records belong in committed evidence.
 6. Capture the exact integrated commit's successful `test` and `docker` Actions run/PR URLs and a green-CI screenshot. Đăng confirms that both checks are required on `main`; Hân owns the CI implementation/evidence.
-7. Attach actual runtime logs, UI screenshot and before/after feedback proof, then update each result above. Until those artifacts exist, this worksheet is a preflight report, not completed deployment evidence or approval to tag.
+7. Attach actual runtime logs, UI screenshot and before/after feedback proof, then update each result above. The C1–C3 result above remains intermediate until a post-C4 rerun and CI evidence are added; it is not approval to tag.

@@ -1,0 +1,551 @@
+ Image study-assistant-ui:0.9 Building
+ Image study-assistant-api:0.9 Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.07kB done
+#1 DONE 0.0s
+
+#2 [ui internal] load build definition from Dockerfile.ui
+#2 transferring dockerfile: 589B done
+#2 DONE 0.0s
+
+#3 [api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.17kB done
+#3 DONE 0.0s
+
+#4 [api internal] load metadata for docker.io/library/python:3.12-slim
+#4 ...
+
+#5 [auth] library/python:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#4 [api internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 3.1s
+
+#6 [api internal] load .dockerignore
+#6 transferring context: 173B done
+#6 DONE 0.0s
+
+#7 [ui internal] load build context
+#7 transferring context: 7.49kB done
+#7 DONE 0.0s
+
+#8 [api internal] load build context
+#8 transferring context: 55.59kB done
+#8 DONE 0.0s
+
+#9 [api 1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#9 sha256:226fb6b313b12ce882faf519cb42d6e89f8063b552103e61753eb9573b63fd13 0B / 248B 0.2s
+#9 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 0B / 12.06MB 0.2s
+#9 sha256:b37b16754da2430b6225ca41d206fdf4b06d72f378fa321a86dc20ee5823f6d8 0B / 1.27MB 0.2s
+#9 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0B / 30.20MB 0.2s
+#9 sha256:226fb6b313b12ce882faf519cb42d6e89f8063b552103e61753eb9573b63fd13 248B / 248B 0.3s done
+#9 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 8.39MB / 12.06MB 0.8s
+#9 sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 12.06MB / 12.06MB 0.8s done
+#9 sha256:b37b16754da2430b6225ca41d206fdf4b06d72f378fa321a86dc20ee5823f6d8 1.27MB / 1.27MB 0.9s done
+#9 sha256:b37b16754da2430b6225ca41d206fdf4b06d72f378fa321a86dc20ee5823f6d8 1.27MB / 1.27MB 0.9s done
+#9 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 3.15MB / 30.20MB 0.9s
+#9 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 18.87MB / 30.20MB 1.1s
+#9 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 30.20MB / 30.20MB 1.2s done
+#9 sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 30.20MB / 30.20MB 1.2s done
+#9 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6
+#9 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0.5s done
+#9 extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6 0.5s done
+#9 extracting sha256:b37b16754da2430b6225ca41d206fdf4b06d72f378fa321a86dc20ee5823f6d8 0.0s done
+#9 extracting sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106
+#9 extracting sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 0.2s done
+#9 extracting sha256:226fb6b313b12ce882faf519cb42d6e89f8063b552103e61753eb9573b63fd13
+#9 extracting sha256:cb82b968e30a0eaf3f0c3a4e1a996dacd981119f68d33d1febff34c1122fb106 0.2s done
+#9 extracting sha256:226fb6b313b12ce882faf519cb42d6e89f8063b552103e61753eb9573b63fd13 done
+#9 DONE 2.0s
+
+#10 [api 2/9] WORKDIR /app
+#10 DONE 0.1s
+
+#11 [ui 3/6] COPY requirements-ui.txt .
+#11 DONE 0.0s
+
+#12 [api 3/9] COPY requirements.txt ./
+#12 DONE 0.0s
+
+#13 [api 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#13 1.587 Collecting pydantic==2.9.2 (from -r requirements.txt (line 1))
+#13 2.043   Downloading pydantic-2.9.2-py3-none-any.whl.metadata (149 kB)
+#13 2.638 Collecting python-dotenv==1.0.1 (from -r requirements.txt (line 2))
+#13 2.776   Downloading python_dotenv-1.0.1-py3-none-any.whl.metadata (23 kB)
+#13 2.992 Collecting fastapi==0.115.0 (from -r requirements.txt (line 3))
+#13 3.130   Downloading fastapi-0.115.0-py3-none-any.whl.metadata (27 kB)
+#13 3.320 Collecting httpx==0.27.2 (from -r requirements.txt (line 4))
+#13 3.443   Downloading httpx-0.27.2-py3-none-any.whl.metadata (7.1 kB)
+#13 3.591 Collecting uvicorn==0.30.6 (from -r requirements.txt (line 5))
+#13 3.724   Downloading uvicorn-0.30.6-py3-none-any.whl.metadata (6.6 kB)
+#13 3.911 Collecting pytest==8.3.3 (from -r requirements.txt (line 6))
+#13 4.051   Downloading pytest-8.3.3-py3-none-any.whl.metadata (7.5 kB)
+#13 4.638 Collecting ruff==0.6.9 (from -r requirements.txt (line 7))
+#13 4.762   Downloading ruff-0.6.9-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (25 kB)
+#13 4.968 Collecting sqlmodel==0.0.22 (from -r requirements.txt (line 8))
+#13 5.094   Downloading sqlmodel-0.0.22-py3-none-any.whl.metadata (10 kB)
+#13 5.288 Collecting streamlit==1.39.0 (from -r requirements.txt (line 9))
+#13 5.409   Downloading streamlit-1.39.0-py2.py3-none-any.whl.metadata (8.5 kB)
+#13 5.558 Collecting annotated-types>=0.6.0 (from pydantic==2.9.2->-r requirements.txt (line 1))
+#13 5.674   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#13 6.670 Collecting pydantic-core==2.23.4 (from pydantic==2.9.2->-r requirements.txt (line 1))
+#13 6.777   Downloading pydantic_core-2.23.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (6.6 kB)
+#13 6.934 Collecting typing-extensions>=4.6.1 (from pydantic==2.9.2->-r requirements.txt (line 1))
+#13 7.045   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#13 7.217 Collecting starlette<0.39.0,>=0.37.2 (from fastapi==0.115.0->-r requirements.txt (line 3))
+#13 7.340   Downloading starlette-0.38.6-py3-none-any.whl.metadata (6.0 kB)
+#13 7.504 Collecting anyio (from httpx==0.27.2->-r requirements.txt (line 4))
+#13 7.615   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#13 7.769 Collecting certifi (from httpx==0.27.2->-r requirements.txt (line 4))
+#13 7.876   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#13 8.023 Collecting httpcore==1.* (from httpx==0.27.2->-r requirements.txt (line 4))
+#13 8.141   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#13 8.329 Collecting idna (from httpx==0.27.2->-r requirements.txt (line 4))
+#13 8.451   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#13 8.603 Collecting sniffio (from httpx==0.27.2->-r requirements.txt (line 4))
+#13 8.716   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+#13 8.883 Collecting click>=7.0 (from uvicorn==0.30.6->-r requirements.txt (line 5))
+#13 8.995   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#13 9.147 Collecting h11>=0.8 (from uvicorn==0.30.6->-r requirements.txt (line 5))
+#13 9.267   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#13 9.426 Collecting iniconfig (from pytest==8.3.3->-r requirements.txt (line 6))
+#13 9.560   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#13 9.701 Collecting packaging (from pytest==8.3.3->-r requirements.txt (line 6))
+#13 9.838   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#13 9.995 Collecting pluggy<2,>=1.5 (from pytest==8.3.3->-r requirements.txt (line 6))
+#13 10.12   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#13 ...
+
+#14 [ui 4/6] RUN pip install --no-cache-dir -r requirements-ui.txt
+#14 1.562 Collecting streamlit==1.39.0 (from -r requirements-ui.txt (line 1))
+#14 1.767   Downloading streamlit-1.39.0-py2.py3-none-any.whl.metadata (8.5 kB)
+#14 1.955 Collecting httpx==0.27.2 (from -r requirements-ui.txt (line 2))
+#14 1.998   Downloading httpx-0.27.2-py3-none-any.whl.metadata (7.1 kB)
+#14 2.180 Collecting altair<6,>=4.0 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 2.221   Downloading altair-5.5.0-py3-none-any.whl.metadata (11 kB)
+#14 2.379 Collecting blinker<2,>=1.0.0 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 2.420   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#14 2.730 Collecting cachetools<6,>=4.0 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 2.771   Downloading cachetools-5.5.2-py3-none-any.whl.metadata (5.4 kB)
+#14 2.956 Collecting click<9,>=7.0 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 3.000   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#14 5.065 Collecting numpy<3,>=1.20 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 5.119   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)
+#14 5.437 Collecting packaging<25,>=20 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 5.479   Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+#14 7.864 Collecting pandas<3,>=1.4.0 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 7.904   Downloading pandas-2.3.3-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (91 kB)
+#14 ...
+
+#13 [api 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#13 10.69 Collecting SQLAlchemy<2.1.0,>=2.0.14 (from sqlmodel==0.0.22->-r requirements.txt (line 8))
+#13 10.81   Downloading sqlalchemy-2.0.59-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (9.6 kB)
+#13 11.00 Collecting altair<6,>=4.0 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 11.13   Downloading altair-5.5.0-py3-none-any.whl.metadata (11 kB)
+#13 11.28 Collecting blinker<2,>=1.0.0 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 11.42   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#13 11.56 Collecting cachetools<6,>=4.0 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 11.70   Downloading cachetools-5.5.2-py3-none-any.whl.metadata (5.4 kB)
+#13 12.09 Collecting numpy<3,>=1.20 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 12.21   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)
+#13 12.23 Collecting packaging (from pytest==8.3.3->-r requirements.txt (line 6))
+#13 12.36   Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+#13 12.77 Collecting pandas<3,>=1.4.0 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 12.92   Downloading pandas-2.3.3-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (91 kB)
+#13 13.59 Collecting pillow<11,>=7.1.0 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 13.73   Downloading pillow-10.4.0-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (9.2 kB)
+#13 14.09 Collecting protobuf<6,>=3.20 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 14.22   Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_aarch64.whl.metadata (592 bytes)
+#13 14.47 Collecting pyarrow>=7.0 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 14.58   Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (3.0 kB)
+#13 14.76 Collecting requests<3,>=2.27 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 14.89   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#13 15.08 Collecting rich<14,>=10.14.0 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 15.21   Downloading rich-13.9.4-py3-none-any.whl.metadata (18 kB)
+#13 15.39 Collecting tenacity<10,>=8.1.0 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 15.52   Downloading tenacity-9.2.1-py3-none-any.whl.metadata (1.4 kB)
+#13 15.67 Collecting toml<2,>=0.10.1 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 15.78   Downloading toml-0.10.2-py2.py3-none-any.whl.metadata (7.1 kB)
+#13 15.96 Collecting gitpython!=3.1.19,<4,>=3.0.7 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 16.08   Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+#13 16.27 Collecting pydeck<1,>=0.8.0b4 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 16.41   Downloading pydeck-0.9.3-py2.py3-none-any.whl.metadata (4.2 kB)
+#13 16.60 Collecting tornado<7,>=6.0.3 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 16.73   Downloading tornado-6.6.2-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.6 kB)
+#13 16.93 Collecting watchdog<6,>=2.1.5 (from streamlit==1.39.0->-r requirements.txt (line 9))
+#13 17.05   Downloading watchdog-5.0.3-py3-none-manylinux2014_aarch64.whl.metadata (41 kB)
+#13 17.29 Collecting jinja2 (from altair<6,>=4.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 17.40   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#13 17.56 Collecting jsonschema>=3.0 (from altair<6,>=4.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 17.70   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+#13 17.88 Collecting narwhals>=1.14.2 (from altair<6,>=4.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 18.02   Downloading narwhals-2.30.0-py3-none-any.whl.metadata (15 kB)
+#13 18.19 Collecting gitdb<5,>=4.0.1 (from gitpython!=3.1.19,<4,>=3.0.7->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 18.31   Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+#13 18.46 Collecting python-dateutil>=2.8.2 (from pandas<3,>=1.4.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 18.57   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#13 18.79 Collecting pytz>=2020.1 (from pandas<3,>=1.4.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 18.91   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#13 19.09 Collecting tzdata>=2022.7 (from pandas<3,>=1.4.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 19.38   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#13 19.73 Collecting charset_normalizer<4,>=2 (from requests<3,>=2.27->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 19.86   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (43 kB)
+#13 20.16 Collecting urllib3<3,>=1.26 (from requests<3,>=2.27->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 20.29   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#13 20.47 Collecting markdown-it-py>=2.2.0 (from rich<14,>=10.14.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 20.60   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+#13 ...
+
+#14 [ui 4/6] RUN pip install --no-cache-dir -r requirements-ui.txt
+#14 10.73 Collecting pillow<11,>=7.1.0 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 10.77   Downloading pillow-10.4.0-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (9.2 kB)
+#14 14.43 Collecting protobuf<6,>=3.20 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 14.48   Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_aarch64.whl.metadata (592 bytes)
+#14 15.99 Collecting pyarrow>=7.0 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 16.04   Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (3.0 kB)
+#14 16.37 Collecting requests<3,>=2.27 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 16.42   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#14 16.87 Collecting rich<14,>=10.14.0 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 16.91   Downloading rich-13.9.4-py3-none-any.whl.metadata (18 kB)
+#14 17.11 Collecting tenacity<10,>=8.1.0 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 17.16   Downloading tenacity-9.2.1-py3-none-any.whl.metadata (1.4 kB)
+#14 17.31 Collecting toml<2,>=0.10.1 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 17.35   Downloading toml-0.10.2-py2.py3-none-any.whl.metadata (7.1 kB)
+#14 17.57 Collecting typing-extensions<5,>=4.3.0 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 17.61   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#14 17.90 Collecting gitpython!=3.1.19,<4,>=3.0.7 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 17.95   Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+#14 18.28 Collecting pydeck<1,>=0.8.0b4 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 18.32   Downloading pydeck-0.9.3-py2.py3-none-any.whl.metadata (4.2 kB)
+#14 20.14 Collecting tornado<7,>=6.0.3 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 20.18   Downloading tornado-6.6.2-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.6 kB)
+#14 ...
+
+#13 [api 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#13 20.78 Collecting pygments<3.0.0,>=2.13.0 (from rich<14,>=10.14.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 20.90   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#13 21.38 Collecting greenlet>=1 (from SQLAlchemy<2.1.0,>=2.0.14->sqlmodel==0.0.22->-r requirements.txt (line 8))
+#13 21.50   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (3.8 kB)
+#13 21.65 Collecting smmap<6,>=3.0.1 (from gitdb<5,>=4.0.1->gitpython!=3.1.19,<4,>=3.0.7->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 21.78   Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+#13 22.00 Collecting MarkupSafe>=2.0 (from jinja2->altair<6,>=4.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 22.11   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#13 22.27 Collecting attrs>=22.2.0 (from jsonschema>=3.0->altair<6,>=4.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 22.38   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#13 22.56 Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=3.0->altair<6,>=4.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 22.66   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+#13 22.84 Collecting referencing>=0.28.4 (from jsonschema>=3.0->altair<6,>=4.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 22.96   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+#13 23.62 Collecting rpds-py>=0.25.0 (from jsonschema>=3.0->altair<6,>=4.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 23.75   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (4.1 kB)
+#13 23.90 Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich<14,>=10.14.0->streamlit==1.39.0->-r requirements.txt (line 9))
+#13 24.04   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#13 24.19 Downloading pydantic-2.9.2-py3-none-any.whl (434 kB)
+#13 25.35 Downloading python_dotenv-1.0.1-py3-none-any.whl (19 kB)
+#13 25.48 Downloading fastapi-0.115.0-py3-none-any.whl (94 kB)
+#13 25.76 Downloading httpx-0.27.2-py3-none-any.whl (76 kB)
+#13 26.01 Downloading uvicorn-0.30.6-py3-none-any.whl (62 kB)
+#13 26.26 Downloading pytest-8.3.3-py3-none-any.whl (342 kB)
+#13 27.00 Downloading ruff-0.6.9-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (10.8 MB)
+#13 ...
+
+#14 [ui 4/6] RUN pip install --no-cache-dir -r requirements-ui.txt
+#14 21.72 Collecting watchdog<6,>=2.1.5 (from streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 21.76   Downloading watchdog-5.0.3-py3-none-manylinux2014_aarch64.whl.metadata (41 kB)
+#14 22.08 Collecting anyio (from httpx==0.27.2->-r requirements-ui.txt (line 2))
+#14 22.12   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#14 22.44 Collecting certifi (from httpx==0.27.2->-r requirements-ui.txt (line 2))
+#14 22.48   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#14 22.75 Collecting httpcore==1.* (from httpx==0.27.2->-r requirements-ui.txt (line 2))
+#14 22.79   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#14 23.01 Collecting idna (from httpx==0.27.2->-r requirements-ui.txt (line 2))
+#14 23.05   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#14 23.20 Collecting sniffio (from httpx==0.27.2->-r requirements-ui.txt (line 2))
+#14 23.24   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+#14 23.39 Collecting h11>=0.16 (from httpcore==1.*->httpx==0.27.2->-r requirements-ui.txt (line 2))
+#14 23.43   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#14 23.65 Collecting jinja2 (from altair<6,>=4.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 23.69   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#14 24.04 Collecting jsonschema>=3.0 (from altair<6,>=4.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 24.08   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+#14 25.24 Collecting narwhals>=1.14.2 (from altair<6,>=4.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 25.28   Downloading narwhals-2.30.0-py3-none-any.whl.metadata (15 kB)
+#14 25.47 Collecting gitdb<5,>=4.0.1 (from gitpython!=3.1.19,<4,>=3.0.7->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 25.51   Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+#14 25.74 Collecting python-dateutil>=2.8.2 (from pandas<3,>=1.4.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 25.78   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#14 26.74 Collecting pytz>=2020.1 (from pandas<3,>=1.4.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 26.78   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#14 27.07 Collecting tzdata>=2022.7 (from pandas<3,>=1.4.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 27.11   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#14 29.77 Collecting charset_normalizer<4,>=2 (from requests<3,>=2.27->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 29.81   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (43 kB)
+#14 30.42 Collecting urllib3<3,>=1.26 (from requests<3,>=2.27->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 30.46   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#14 30.77 Collecting markdown-it-py>=2.2.0 (from rich<14,>=10.14.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 30.81   Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+#14 31.18 Collecting pygments<3.0.0,>=2.13.0 (from rich<14,>=10.14.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 31.22   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#14 31.42 Collecting smmap<6,>=3.0.1 (from gitdb<5,>=4.0.1->gitpython!=3.1.19,<4,>=3.0.7->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 31.46   Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+#14 32.50 Collecting MarkupSafe>=2.0 (from jinja2->altair<6,>=4.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 32.55   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#14 32.75 Collecting attrs>=22.2.0 (from jsonschema>=3.0->altair<6,>=4.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 32.80   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#14 32.98 Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=3.0->altair<6,>=4.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 33.02   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+#14 33.44 Collecting referencing>=0.28.4 (from jsonschema>=3.0->altair<6,>=4.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 33.48   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+#14 ...
+
+#13 [api 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#13 40.41    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 814.4 kB/s eta 0:00:00
+#13 40.52 Downloading sqlmodel-0.0.22-py3-none-any.whl (28 kB)
+#13 40.64 Downloading streamlit-1.39.0-py2.py3-none-any.whl (8.7 MB)
+#13 44.10    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.7/8.7 MB 2.6 MB/s eta 0:00:00
+#13 44.24 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#13 44.40 Downloading pydantic_core-2.23.4-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (1.8 MB)
+#13 45.14    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 2.7 MB/s eta 0:00:00
+#13 45.27 Downloading altair-5.5.0-py3-none-any.whl (731 kB)
+#13 45.76    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 731.2/731.2 kB 1.5 MB/s eta 0:00:00
+#13 45.88 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#13 46.02 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#13 46.14 Downloading cachetools-5.5.2-py3-none-any.whl (10 kB)
+#13 46.27 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#13 ...
+
+#14 [ui 4/6] RUN pip install --no-cache-dir -r requirements-ui.txt
+#14 44.77 Collecting rpds-py>=0.25.0 (from jsonschema>=3.0->altair<6,>=4.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 44.81   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (4.1 kB)
+#14 45.01 Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich<14,>=10.14.0->streamlit==1.39.0->-r requirements-ui.txt (line 1))
+#14 45.05   Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+#14 45.11 Downloading streamlit-1.39.0-py2.py3-none-any.whl (8.7 MB)
+#14 45.42    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.7/8.7 MB 34.6 MB/s eta 0:00:00
+#14 45.46 Downloading httpx-0.27.2-py3-none-any.whl (76 kB)
+#14 45.50 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#14 45.55 Downloading altair-5.5.0-py3-none-any.whl (731 kB)
+#14 45.55    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 731.2/731.2 kB 215.6 MB/s eta 0:00:00
+#14 45.59 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#14 45.64 Downloading cachetools-5.5.2-py3-none-any.whl (10 kB)
+#14 45.68 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#14 45.73 Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+#14 45.78 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (15.3 MB)
+#14 45.96    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.3/15.3 MB 89.9 MB/s eta 0:00:00
+#14 46.00 Downloading packaging-24.2-py3-none-any.whl (65 kB)
+#14 46.04 Downloading pandas-2.3.3-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (11.7 MB)
+#14 46.17    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.7/11.7 MB 92.2 MB/s eta 0:00:00
+#14 46.22 Downloading pillow-10.4.0-cp312-cp312-manylinux_2_28_aarch64.whl (4.4 MB)
+#14 46.28    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 78.4 MB/s eta 0:00:00
+#14 46.32 Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_aarch64.whl (320 kB)
+#14 46.38 Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_aarch64.whl (51.8 MB)
+#14 47.04    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.8/51.8 MB 78.3 MB/s eta 0:00:00
+#14 47.09 Downloading pydeck-0.9.3-py2.py3-none-any.whl (11.4 MB)
+#14 47.25    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.4/11.4 MB 72.2 MB/s eta 0:00:00
+#14 47.29 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#14 47.33 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#14 47.37 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#14 47.42 Downloading rich-13.9.4-py3-none-any.whl (242 kB)
+#14 47.46 Downloading tenacity-9.2.1-py3-none-any.whl (32 kB)
+#14 47.51 Downloading toml-0.10.2-py2.py3-none-any.whl (16 kB)
+#14 47.56 Downloading tornado-6.6.2-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (543 kB)
+#14 47.56    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 543.5/543.5 kB 668.8 MB/s eta 0:00:00
+#14 47.61 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#14 47.65 Downloading watchdog-5.0.3-py3-none-manylinux2014_aarch64.whl (79 kB)
+#14 47.70 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#14 47.74 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+#14 47.78 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (239 kB)
+#14 47.83 Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+#14 47.88 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#14 47.94 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#14 47.99 Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#14 48.03 Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+#14 48.07 Downloading narwhals-2.30.0-py3-none-any.whl (510 kB)
+#14 48.11 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#14 48.13    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 111.0 MB/s eta 0:00:00
+#14 48.17 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#14 48.21 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#14 48.26 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#14 48.31 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#14 48.35 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#14 48.40 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#14 48.44 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)
+#14 48.48 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#14 48.53 Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#14 48.58 Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (373 kB)
+#14 48.62 Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+#14 48.76 Installing collected packages: pytz, watchdog, urllib3, tzdata, typing-extensions, tornado, toml, tenacity, sniffio, smmap, rpds-py, pygments, pyarrow, protobuf, pillow, packaging, numpy, narwhals, mdurl, MarkupSafe, idna, h11, click, charset_normalizer, certifi, cachetools, blinker, attrs, requests, referencing, python-dateutil, markdown-it-py, jinja2, httpcore, gitdb, anyio, rich, pydeck, pandas, jsonschema-specifications, httpx, gitpython, jsonschema, altair, streamlit
+#14 55.50 Successfully installed MarkupSafe-3.0.4 altair-5.5.0 anyio-4.16.0 attrs-26.1.0 blinker-1.9.0 cachetools-5.5.2 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 gitdb-4.0.12 gitpython-3.2.1 h11-0.16.0 httpcore-1.0.9 httpx-0.27.2 idna-3.21 jinja2-3.1.6 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 markdown-it-py-4.3.0 mdurl-0.1.2 narwhals-2.30.0 numpy-2.5.5 packaging-24.2 pandas-2.3.3 pillow-10.4.0 protobuf-5.29.6 pyarrow-26.0.1 pydeck-0.9.3 pygments-2.21.0 python-dateutil-4.0.0 pytz-2026.6 referencing-0.37.0 requests-2.34.2 rich-13.9.4 rpds-py-2026.9.1 smmap-5.0.3 sniffio-1.3.1 streamlit-1.39.0 tenacity-9.2.1 toml-0.10.2 tornado-6.6.2 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 watchdog-5.0.3
+#14 55.50 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#14 55.99
+#14 55.99 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#14 55.99 [notice] To update, run: pip install --upgrade pip
+#14 DONE 56.3s
+
+#13 [api 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#13 46.44 Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+#13 46.74 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#13 46.90 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (15.3 MB)
+#13 ...
+
+#15 [ui 5/6] COPY ui/ ui/
+#15 DONE 0.0s
+
+#16 [ui 6/6] RUN useradd --create-home appuser
+#16 DONE 0.1s
+
+#17 [ui] exporting to image
+#17 exporting layers
+#17 exporting layers 8.7s done
+#17 exporting manifest sha256:5f79b8256851aede1905987f1655c8b4220c7dc4bbbef9045082af4a703a6ac6 done
+#17 exporting config sha256:ca60defd673e5122f5e5ab042c68b17398c89ef95fcbd767c1d2dcd5a38b4193 done
+#17 exporting attestation manifest sha256:705113d604a17b85b4fcb904878b0f8473c36c103c6cb6e3435f265c0e20ba68 done
+#17 exporting manifest list sha256:3432fbcd6444c81a1ef215e298976ff6e828a9c83a8cd4ecb174ca544d7abde1 done
+#17 naming to docker.io/library/study-assistant-ui:0.9 done
+#17 unpacking to docker.io/library/study-assistant-ui:0.9
+#17 unpacking to docker.io/library/study-assistant-ui:0.9 2.2s done
+#17 DONE 10.9s
+
+#18 [ui] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#13 [api 4/9] RUN pip install --no-cache-dir -r requirements.txt
+#13 111.4    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.3/15.3 MB 195.2 kB/s eta 0:00:00
+#13 111.5 Downloading packaging-24.2-py3-none-any.whl (65 kB)
+#13 112.4 Downloading pandas-2.3.3-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (11.7 MB)
+#13 174.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.7/11.7 MB 160.8 kB/s eta 0:00:00
+#13 174.9 Downloading pillow-10.4.0-cp312-cp312-manylinux_2_28_aarch64.whl (4.4 MB)
+#13 197.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 195.3 kB/s eta 0:00:00
+#13 197.6 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#13 197.8 Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_aarch64.whl (320 kB)
+#13 199.2 Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_aarch64.whl (51.8 MB)
+#13 216.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.8/51.8 MB 3.1 MB/s eta 0:00:00
+#13 216.9 Downloading pydeck-0.9.3-py2.py3-none-any.whl (11.4 MB)
+#13 217.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.4/11.4 MB 14.3 MB/s eta 0:00:00
+#13 217.9 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#13 218.0 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#13 218.1 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#13 218.2 Downloading rich-13.9.4-py3-none-any.whl (242 kB)
+#13 218.4 Downloading sqlalchemy-2.0.59-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (3.5 MB)
+#13 218.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 15.8 MB/s eta 0:00:00
+#13 218.7 Downloading starlette-0.38.6-py3-none-any.whl (71 kB)
+#13 218.8 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#13 219.0 Downloading tenacity-9.2.1-py3-none-any.whl (32 kB)
+#13 219.1 Downloading toml-0.10.2-py2.py3-none-any.whl (16 kB)
+#13 219.2 Downloading tornado-6.6.2-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (543 kB)
+#13 219.3    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 543.5/543.5 kB 14.9 MB/s eta 0:00:00
+#13 219.4 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#13 219.5 Downloading watchdog-5.0.3-py3-none-manylinux2014_aarch64.whl (79 kB)
+#13 219.6 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#13 219.7 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+#13 219.8 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (239 kB)
+#13 219.9 Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+#13 220.0 Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (611 kB)
+#13 220.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 611.7/611.7 kB 17.4 MB/s eta 0:00:00
+#13 220.2 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#13 220.3 Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#13 220.4 Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+#13 220.5 Downloading narwhals-2.30.0-py3-none-any.whl (510 kB)
+#13 220.7 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#13 220.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 21.4 MB/s eta 0:00:00
+#13 220.9 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#13 221.0 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#13 221.1 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#13 221.2 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#13 221.3 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#13 221.5 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#13 221.6 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)
+#13 221.7 Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+#13 221.8 Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#13 221.9 Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (373 kB)
+#13 222.1 Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+#13 222.2 Installing collected packages: pytz, watchdog, urllib3, tzdata, typing-extensions, tornado, toml, tenacity, sniffio, smmap, ruff, rpds-py, python-dotenv, pygments, pyarrow, protobuf, pluggy, pillow, packaging, numpy, narwhals, mdurl, MarkupSafe, iniconfig, idna, h11, greenlet, click, charset_normalizer, certifi, cachetools, blinker, attrs, annotated-types, uvicorn, SQLAlchemy, requests, referencing, python-dateutil, pytest, pydantic-core, markdown-it-py, jinja2, httpcore, gitdb, anyio, starlette, rich, pydeck, pydantic, pandas, jsonschema-specifications, httpx, gitpython, sqlmodel, jsonschema, fastapi, altair, streamlit
+#13 230.2 Successfully installed MarkupSafe-3.0.4 SQLAlchemy-2.0.59 altair-5.5.0 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 blinker-1.9.0 cachetools-5.5.2 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 fastapi-0.115.0 gitdb-4.0.12 gitpython-3.2.1 greenlet-3.5.6 h11-0.16.0 httpcore-1.0.9 httpx-0.27.2 idna-3.21 iniconfig-2.3.1 jinja2-3.1.6 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 markdown-it-py-4.3.0 mdurl-0.1.2 narwhals-2.30.0 numpy-2.5.5 packaging-24.2 pandas-2.3.3 pillow-10.4.0 pluggy-1.7.0 protobuf-5.29.6 pyarrow-26.0.1 pydantic-2.9.2 pydantic-core-2.23.4 pydeck-0.9.3 pygments-2.21.0 pytest-8.3.3 python-dateutil-4.0.0 python-dotenv-1.0.1 pytz-2026.6 referencing-0.37.0 requests-2.34.2 rich-13.9.4 rpds-py-2026.9.1 ruff-0.6.9 smmap-5.0.3 sniffio-1.3.1 sqlmodel-0.0.22 starlette-0.38.6 streamlit-1.39.0 tenacity-9.2.1 toml-0.10.2 tornado-6.6.2 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.30.6 watchdog-5.0.3
+#13 230.2 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#13 230.4
+#13 230.4 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#13 230.4 [notice] To update, run: pip install --upgrade pip
+#13 DONE 230.7s
+
+#19 [api 5/9] COPY pyproject.toml ./
+#19 DONE 0.0s
+
+#20 [api 6/9] COPY src/ src/
+#20 DONE 0.0s
+
+#21 [api 7/9] COPY data/ data/
+#21 DONE 0.0s
+
+#22 [api 8/9] RUN pip install --no-cache-dir --no-deps .
+#22 0.739 Processing /app
+#22 0.740   Installing build dependencies: started
+#22 3.789   Installing build dependencies: finished with status 'done'
+#22 3.790   Getting requirements to build wheel: started
+#22 4.101   Getting requirements to build wheel: finished with status 'done'
+#22 4.102   Preparing metadata (pyproject.toml): started
+#22 4.403   Preparing metadata (pyproject.toml): finished with status 'done'
+#22 4.404 Building wheels for collected packages: study-assistant
+#22 4.405   Building wheel for study-assistant (pyproject.toml): started
+#22 4.719   Building wheel for study-assistant (pyproject.toml): finished with status 'done'
+#22 4.720   Created wheel for study-assistant: filename=study_assistant-0.9.0-py3-none-any.whl size=24863 sha256=fe3b46fb7fd1cb68a4752eebf489c344f7d8985a9d764970e7b519578974bb25
+#22 4.720   Stored in directory: /tmp/pip-ephem-wheel-cache-7z_xxocn/wheels/54/1b/b7/aa63e25c8f14f4f2ae7b04e6097bdecb770e455c5c1ee0a600
+#22 4.723 Successfully built study-assistant
+#22 4.724 Installing collected packages: study-assistant
+#22 4.742 Successfully installed study-assistant-0.9.0
+#22 4.742 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#22 5.207
+#22 5.207 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#22 5.207 [notice] To update, run: pip install --upgrade pip
+#22 DONE 5.3s
+
+#23 [api 9/9] RUN useradd --create-home appuser && mkdir -p /data && chown appuser /data
+#23 DONE 0.1s
+
+#24 [api] exporting to image
+#24 exporting layers
+#24 exporting layers 10.3s done
+#24 exporting manifest sha256:e2ae8a0279dad0ab3edf46027e95dc4b4c0d90c64339656973a591b849335d09 done
+#24 exporting config sha256:62038cac4d6fa89ef2ce6eb3bbe8da7f4fe6b200025ac83a7c3f2ae498084a74 done
+#24 exporting attestation manifest sha256:33b9c2b2056c4da43710ba10d02b762ba5af428ab917ea45447261577048303d 0.0s done
+#24 exporting manifest list sha256:a017b29ce85fe01268f7143f2197b7a62a3393d0e980dcdaca2af68fdf3fda55 done
+#24 naming to docker.io/library/study-assistant-api:0.9 done
+#24 unpacking to docker.io/library/study-assistant-api:0.9
+#24 unpacking to docker.io/library/study-assistant-api:0.9 2.6s done
+#24 DONE 12.9s
+
+#25 [api] resolving provenance for metadata file
+#25 DONE 0.0s
+ Image study-assistant-api:0.9 Built
+ Image study-assistant-ui:0.9 Built
+ Volume bao04-lab09-1e26c41_assistant-data Creating
+ Network bao04-lab09-1e26c41_default Creating
+ Volume bao04-lab09-1e26c41_assistant-data Created
+ Network bao04-lab09-1e26c41_default Created
+ Container bao04-lab09-1e26c41-api-1 Creating
+ Container bao04-lab09-1e26c41-api-1 Created
+ Container bao04-lab09-1e26c41-ui-1 Creating
+ Container bao04-lab09-1e26c41-ui-1 Created
+Attaching to api-1, ui-1
+ Container bao04-lab09-1e26c41-api-1 Starting
+ Container bao04-lab09-1e26c41-api-1 Started
+ Container bao04-lab09-1e26c41-api-1 Waiting
+api-1  | INFO:     Started server process [1]
+api-1  | INFO:     Waiting for application startup.
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     127.0.0.1:41352 - "GET /health HTTP/1.1" 200 OK
+ Container bao04-lab09-1e26c41-api-1 Healthy
+ Container bao04-lab09-1e26c41-ui-1 Starting
+ Container bao04-lab09-1e26c41-ui-1 Started
+ Container bao04-lab09-1e26c41-ui-1 Waiting
+ Container bao04-lab09-1e26c41-api-1 Waiting
+ui-1   |
+ui-1   | Collecting usage statistics. To deactivate, set browser.gatherUsageStats to false.
+ui-1   |
+ui-1   |
+ui-1   |   You can now view your Streamlit app in your browser.
+ui-1   |
+ui-1   |   URL: http://0.0.0.0:8501
+ui-1   |
+ Container bao04-lab09-1e26c41-api-1 Healthy
+ Container bao04-lab09-1e26c41-ui-1 Healthy
