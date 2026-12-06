@@ -28,3 +28,16 @@ def test_u4_validation():
     assert "advisor approval" in at.error[0].value
     at.number_input[0].set_value(18).run()
     assert "normal load" in at.info[0].value
+
+
+def test_u4_approval_boundary_in_original_ui():
+    at = app()
+
+    at.number_input[0].set_value(30).run()
+    assert not at.exception
+    assert not at.error
+    assert at.info[0].value == "30 credits is a normal load."
+
+    at.number_input[0].set_value(31).run()
+    assert not at.exception
+    assert at.error[0].value == "More than 30 credits needs advisor approval."
