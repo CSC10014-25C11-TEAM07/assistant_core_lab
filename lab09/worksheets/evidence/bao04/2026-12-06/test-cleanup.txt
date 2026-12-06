@@ -1,0 +1,11 @@
+ Container bao04-lab09-1e26c41-ui-1 Stopping
+ Container bao04-lab09-1e26c41-ui-1 Stopped
+ Container bao04-lab09-1e26c41-ui-1 Removing
+ Container bao04-lab09-1e26c41-ui-1 Removed
+ Container bao04-lab09-1e26c41-api-1 Stopping
+ Container bao04-lab09-1e26c41-api-1 Stopped
+ Container bao04-lab09-1e26c41-api-1 Removing
+ Container bao04-lab09-1e26c41-api-1 Removed
+ Network bao04-lab09-1e26c41_default Removing
+ Network bao04-lab09-1e26c41_default Removed
+bao04-lab09-1e26c41_assistant-data

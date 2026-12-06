@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-04T16:26:47.333626+07:00",
+  "tested_commit": "b40d5d68995ca8cab6202b69a58487eef72551b2",
+  "source": "https://github.com/CSC10014-25C11-TEAM07/assistant_core_lab.git",
+  "fresh_clone": true,
+  "clone_directory": "/Users/trangiabao/PycharmProjects/assistant_core_lab_lab09_bao04",
+  "tester": "Bao04 (giabao1001)",
+  "host_os": "Darwin",
+  "host_version": "27.2.1",
+  "host_arch": "arm64",
+  "docker_files_changed_by_tester": false,
+  "runtime_acceptance": "BLOCKED - Docker unavailable; C1-C4 not implemented on the tested commit",
+  "qa_python": "3.12.14",
+  "qa_packages": {
+    "pytest": "8.3.3",
+    "ruff": "0.6.9",
+    "PyYAML": "6.0.4",
+    "streamlit": "1.39.0",
+    "fastapi": "0.115.0"
+  }
+}

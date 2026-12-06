@@ -1,0 +1,30 @@
++<qa-scratch>/recreate-verify.zsh:39> compose down
++compose:1> docker --context desktop-linux compose -p bao04-lab09-1e26c41 -f compose.yaml -f <qa-scratch>/loopback.yaml down
+ Container bao04-lab09-1e26c41-ui-1 Stopping
+ Container bao04-lab09-1e26c41-ui-1 Stopped
+ Container bao04-lab09-1e26c41-ui-1 Removing
+ Container bao04-lab09-1e26c41-ui-1 Removed
+ Container bao04-lab09-1e26c41-api-1 Stopping
+ Container bao04-lab09-1e26c41-api-1 Stopped
+ Container bao04-lab09-1e26c41-api-1 Removing
+ Container bao04-lab09-1e26c41-api-1 Removed
+ Network bao04-lab09-1e26c41_default Removing
+ Network bao04-lab09-1e26c41_default Removed
++<qa-scratch>/recreate-verify.zsh:39> compose up -d --wait --wait-timeout 90
++compose:1> docker --context desktop-linux compose -p bao04-lab09-1e26c41 -f compose.yaml -f <qa-scratch>/loopback.yaml up -d --wait --wait-timeout 90
+ Network bao04-lab09-1e26c41_default Creating
+ Network bao04-lab09-1e26c41_default Created
+ Container bao04-lab09-1e26c41-api-1 Creating
+ Container bao04-lab09-1e26c41-api-1 Created
+ Container bao04-lab09-1e26c41-ui-1 Creating
+ Container bao04-lab09-1e26c41-ui-1 Created
+ Container bao04-lab09-1e26c41-api-1 Starting
+ Container bao04-lab09-1e26c41-api-1 Started
+ Container bao04-lab09-1e26c41-api-1 Waiting
+ Container bao04-lab09-1e26c41-api-1 Healthy
+ Container bao04-lab09-1e26c41-ui-1 Starting
+ Container bao04-lab09-1e26c41-ui-1 Started
+ Container bao04-lab09-1e26c41-api-1 Waiting
+ Container bao04-lab09-1e26c41-ui-1 Waiting
+ Container bao04-lab09-1e26c41-ui-1 Healthy
+ Container bao04-lab09-1e26c41-api-1 Healthy

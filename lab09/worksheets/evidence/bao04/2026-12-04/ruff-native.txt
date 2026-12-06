@@ -1,0 +1,4 @@
+$ /Users/trangiabao/PycharmProjects/assistant_core_lab_lab09_bao04/.venv/bin/ruff check .
+All checks passed!
+
+Exit code: 0

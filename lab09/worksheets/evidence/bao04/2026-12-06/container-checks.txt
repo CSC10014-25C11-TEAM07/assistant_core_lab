@@ -1,0 +1,8 @@
+== Compose image IDs ==
+CONTAINER                   REPOSITORY            TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+bao04-lab09-1e26c41-api-1   study-assistant-api   0.9                 linux/arm64         a017b29ce85f        906MB               About a minute ago
+bao04-lab09-1e26c41-ui-1    study-assistant-ui    0.9                 linux/arm64         3432fbcd6444        806MB               4 minutes ago
+== API effective user ==
+appuser
+== .env not present at /app/.env on either service ==
+Verified
